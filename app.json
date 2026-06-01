@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "Sunnah24",
+    "slug": "sunnahapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-screen.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ECFDF5"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ECFDF5"
+      },
+      "package": "com.iftikharjutt.sunnah24"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "description": "Follow the Sunnah of Rasool Allah ﷺ",
+      "shortName": "Sunnah24",
+      "themeColor": "#064E3B",
+      "backgroundColor": "#ECFDF5",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "/",
+      "barStyle": "black-translucent",
+      "config": {
+        "pwa": {
+          "manifest": {
+            "name": "Sunnah24",
+            "short_name": "Sunnah24",
+            "description": "Follow the Sunnah of Rasool Allah ﷺ",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#ECFDF5",
+            "theme_color": "#064E3B",
+            "icons": [
+              {
+                "src": "assets/icon.png",
+                "sizes": "512x512",
+                "type": "image/png"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "owner": "iftikhar_hussain795",
+    "extra": {
+      "eas": {
+        "projectId": "75237f82-eaad-4d62-8030-e13152b4f80d"
+      }
+    },
+    "plugins": [
+      "expo-asset",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25"
+          }
+        }
+      ]
+    ]
+  }
+}
