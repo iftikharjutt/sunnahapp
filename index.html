@@ -1,0 +1,1134 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunnah24 - Follow the Sunnah of Rasool Allah ﷺ</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#15803d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sunnah24">
+    
+    <!-- Inline Web App Manifest with Maskable Icon -->
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Sunnah24","short_name":"Sunnah24","start_url":".","display":"standalone","background_color":"#15803d","theme_color":"#15803d","description":"Follow the Sunnah of Rasool Allah ﷺ","icons":[{"src":"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2315803d%22/><text x=%2250%22 y=%2265%22 font-family=%22Amiri, serif%22 font-size=%2245%22 fill=%22white%22 text-anchor=%22middle%22>ﷺ</text></svg>","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}'>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f0f4f1;
+        }
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            direction: rtl;
+        }
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        .tab-active {
+            color: #15803d;
+            border-top: 3px solid #15803d;
+            background-color: #f0fdf4;
+        }
+        .pulse-light {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="app-container bg-slate-50 w-full relative pb-20">
+        <!-- HEADER -->
+        <div class="bg-gradient-to-br from-green-800 to-emerald-700 text-white p-5 rounded-b-[2rem] shadow-lg sticky top-0 z-30">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-wide flex items-center gap-2">
+                        <span>Sunnah24</span>
+                        <span class="text-xs bg-green-600/50 px-2 py-0.5 rounded-full border border-green-500/30">ﷺ</span>
+                        <!-- Offline Mode Badge -->
+                        <span id="offline-badge" class="hidden text-[10px] bg-red-600 border border-red-500 text-white px-2 py-0.5 rounded-full font-bold flex items-center gap-1 animate-pulse">
+                            <i class="fas fa-wifi-slash"></i> Offline
+                        </span>
+                    </h1>
+                    <p class="text-emerald-100 text-xs mt-0.5 font-medium">Follow the Sunnah of Rasool Allah ﷺ</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-[10px] uppercase tracking-wider text-emerald-200">Daily Streak</span>
+                    <div class="flex items-center gap-1 justify-end">
+                        <i class="fas fa-fire text-orange-400 text-lg"></i>
+                        <span id="streak-count" class="text-xl font-extrabold text-white">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Card -->
+            <div class="mt-4 bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10">
+                <div class="flex justify-between items-center text-xs mb-1.5">
+                    <span class="font-medium">Sunnah Progress</span>
+                    <span id="progress-text" class="font-bold bg-white/20 px-2 py-0.5 rounded-full">0%</span>
+                </div>
+                <div class="w-full bg-emerald-900/40 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-green-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN TABS CONTENT AREA -->
+        <div class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+            
+            <!-- HOME TAB -->
+            <div id="tab-content-home" class="tab-content space-y-4">
+                
+                <!-- PWA Install Banner (Hidden by default) -->
+                <div id="pwa-install-banner" class="hidden bg-gradient-to-r from-emerald-800 to-green-700 text-white rounded-2xl p-4 shadow-md border border-emerald-600/30 flex items-center justify-between transition-all duration-300">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white/20 p-2.5 rounded-xl">
+                            <i class="fas fa-mobile-screen-button text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs">Install Sunnah24</h4>
+                            <p class="text-[10px] text-emerald-100">Add to home screen for offline access</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="dismissInstallBanner()" class="text-[10px] text-emerald-200 hover:text-white px-2 py-1">Dismiss</button>
+                        <button onclick="triggerPWAInstall()" class="bg-white text-emerald-800 text-[10px] font-bold px-3 py-1.5 rounded-xl hover:bg-emerald-50 active:scale-95 transition">Install</button>
+                    </div>
+                </div>
+
+                <!-- Today's Sunnah Focus -->
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-100 rounded-2xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                            <i class="fas fa-quote-left"></i> Today's Sunnah Focus
+                        </span>
+                        <i class="fas fa-sparkles text-amber-500"></i>
+                    </div>
+                    <p class="text-sm text-amber-900 italic font-medium leading-relaxed">
+                        "The most beloved deeds to Allah are those most consistent, even if they are small."
+                    </p>
+                    <span class="text-[11px] text-amber-700/80 mt-1.5 block text-right">- Sahih al-Bukhari</span>
+                </div>
+
+                <!-- Prayer Times Widget -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-3 border-b border-gray-100 pb-2">
+                        <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                            <i class="fas fa-kaaba text-emerald-600"></i> 
+                            Prayer Times
+                        </h3>
+                        <span id="prayer-city" class="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full font-medium">Makkah</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <input id="city" type="text" value="Lahore" 
+                               class="bg-gray-50 hover:bg-gray-100 focus:bg-white border border-gray-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs transition duration-200 outline-none" placeholder="City">
+                        <input id="country" type="text" value="Pakistan" 
+                               class="bg-gray-50 hover:bg-gray-100 focus:bg-white border border-gray-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs transition duration-200 outline-none" placeholder="Country">
+                    </div>
+                    
+                    <button onclick="getPrayerTimes()" 
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-2 rounded-xl text-xs font-semibold shadow-md shadow-emerald-600/10 transition-all duration-200">
+                        <i class="fas fa-location-crosshairs mr-1"></i> Update Location
+                    </button>
+                    
+                    <div id="prayer-times-list" class="mt-4 space-y-1.5">
+                        <div class="text-center py-4 text-xs text-gray-400">Loading default prayer timings...</div>
+                    </div>
+                </div>
+
+                <!-- Next Prayer Display -->
+                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-emerald-700 font-semibold block">Next Prayer</span>
+                        <span id="next-prayer-name" class="text-xl font-extrabold text-emerald-900 mt-0.5">Fajr</span>
+                    </div>
+                    <div class="text-right">
+                        <span id="next-prayer-time" class="text-2xl font-black text-emerald-800">04:30 AM</span>
+                        <div id="next-prayer-countdown" class="text-xs text-emerald-600/80 font-medium pulse-light mt-0.5">--h --m left</div>
+                    </div>
+                </div>
+
+                <!-- Daily Checklist Quick Access -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-gray-800">Morning Quick Routine</h3>
+                        <button onclick="showTab('routine')" class="text-xs text-emerald-600 hover:underline font-semibold">View All</button>
+                    </div>
+                    <div id="quick-routine" class="space-y-2">
+                        <!-- Quick check items -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROUTINE TAB -->
+            <div id="tab-content-routine" class="tab-content hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-lg text-gray-800">24-Hour Sunnah Routine</h3>
+                    <button onclick="resetRoutine()" class="text-xs text-red-500 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-medium transition duration-200">
+                        <i class="fas fa-rotate-left mr-1"></i> Reset All
+                    </button>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex gap-1 overflow-x-auto pb-1">
+                    <button onclick="filterRoutine('all')" class="routine-filter bg-emerald-600 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition duration-200">All</button>
+                    <button onclick="filterRoutine('morning')" class="routine-filter bg-gray-100 text-gray-600 hover:bg-gray-200 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition duration-200">Morning</button>
+                    <button onclick="filterRoutine('afternoon')" class="routine-filter bg-gray-100 text-gray-600 hover:bg-gray-200 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition duration-200">Afternoon</button>
+                    <button onclick="filterRoutine('night')" class="routine-filter bg-gray-100 text-gray-600 hover:bg-gray-200 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition duration-200">Night</button>
+                </div>
+                
+                <div id="routine-list" class="space-y-3">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- ADHKAR TAB -->
+            <div id="tab-content-adhkar" class="tab-content hidden space-y-5">
+                <!-- Tabs within Adhkar -->
+                <div class="grid grid-cols-2 gap-1 bg-gray-100 p-1 rounded-xl">
+                    <button id="btn-morning-adhkar" onclick="switchAdhkarCategory('morning')" class="py-2 text-xs font-bold rounded-lg bg-white text-emerald-800 shadow-sm transition">
+                        🌅 Morning Adhkar
+                    </button>
+                    <button id="btn-evening-adhkar" onclick="switchAdhkarCategory('evening')" class="py-2 text-xs font-bold rounded-lg text-gray-500 transition">
+                        🌙 Evening Adhkar
+                    </button>
+                </div>
+
+                <!-- Custom Adhkar Count Section -->
+                <div id="adhkar-list" class="space-y-4">
+                    <!-- Cards with Count Feature -->
+                </div>
+            </div>
+
+            <!-- TASBIH TAB -->
+            <div id="tab-content-tasbih" class="tab-content hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 text-center">
+                    <span class="text-xs uppercase tracking-wider text-emerald-700 font-bold">Interactive Digital Misbaha</span>
+                    <h3 class="font-extrabold text-xl text-gray-800 mt-1">Virtual Tasbih</h3>
+                    
+                    <!-- Tasbih Custom Selection -->
+                    <div class="mt-4">
+                        <select id="tasbih-phrase" onchange="resetTasbih(true)" class="w-full bg-gray-50 border border-gray-200 text-gray-700 py-2.5 px-3 rounded-xl text-xs font-medium focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none">
+                            <option value="سُبْحَانَ اللَّهِ">SubhanAllah (Glory be to Allah)</option>
+                            <option value="الْحَمْدُ لِلَّهِ">Alhamdulillah (Praise be to Allah)</option>
+                            <option value="اللَّهُ أَکْبَرُ">Allahu Akbar (Allah is the Greatest)</option>
+                            <option value="أَسْتَغْفِرُ اللَّهَ">Astaghfirullah (I seek forgiveness from Allah)</option>
+                            <option value="لاَ إِلَهَ إِلاَّ اللَّهُ">La ilaha illallah (There is no god but Allah)</option>
+                            <option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ">Salawat (Send peace upon Muhammad ﷺ)</option>
+                        </select>
+                    </div>
+
+                    <!-- Counter Interface -->
+                    <div class="my-8 flex flex-col items-center justify-center">
+                        <div id="tasbih-circle" onclick="incrementTasbih()" class="w-48 h-48 rounded-full border-8 border-emerald-50 flex flex-col items-center justify-center bg-gradient-to-br from-emerald-600 to-green-700 text-white shadow-xl shadow-emerald-600/20 active:scale-95 transition-all duration-100 cursor-pointer relative select-none">
+                            <div class="absolute inset-2 border-2 border-dashed border-white/20 rounded-full"></div>
+                            <span id="tasbih-arabic" class="arabic text-xl font-bold tracking-wide select-none">سُبْحَانَ اللَّهِ</span>
+                            <span id="tasbih-count" class="text-5xl font-black mt-2 tracking-wide select-none">0</span>
+                            <span class="text-[10px] uppercase text-emerald-200 mt-1 select-none font-bold">Tap to Count</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Reset/Goal settings -->
+                    <div class="flex gap-2">
+                        <button onclick="resetTasbih(false)" class="flex-1 bg-gray-100 hover:bg-gray-200 active:scale-98 text-gray-600 py-2.5 rounded-xl text-xs font-bold transition">
+                            <i class="fas fa-undo mr-1"></i> Reset
+                        </button>
+                        <div class="flex-1 flex items-center justify-center bg-gray-50 border rounded-xl px-3 py-1">
+                            <span class="text-xs text-gray-500 font-semibold mr-2">Target:</span>
+                            <span id="tasbih-target" class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">33</span>
+                            <button onclick="toggleTasbihTarget()" class="ml-1 text-gray-400 hover:text-emerald-600"><i class="fas fa-edit text-[10px]"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ASK AI TAB -->
+            <div id="tab-content-ai" class="tab-content hidden space-y-4">
+                <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-4 shadow-md">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="bg-indigo-500/30 p-1.5 rounded-lg border border-indigo-400/20">
+                            <i class="fas fa-robot text-indigo-300"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-sm tracking-wide">Sunnah Scholar AI</h3>
+                            <p class="text-[10px] text-indigo-200">Ask any question about Prophetic traditions</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Have a question about a specific Sunnah, Hadith reference, or daily manners? Type your query below.
+                    </p>
+                </div>
+
+                <!-- Chat Log / Display -->
+                <div id="ai-chat-box" class="bg-white border border-gray-100 rounded-2xl p-4 min-h-[200px] max-h-[300px] overflow-y-auto space-y-3 shadow-inner">
+                    <div class="flex items-start gap-2 text-xs">
+                        <div class="bg-indigo-100 text-indigo-700 p-2 rounded-xl rounded-tl-none font-medium leading-relaxed">
+                            السلام علیکم! میں سنت اسسٹنٹ ہوں۔ آپ سنت نبوی ﷺ، احادیثِ مبارکہ یا روزمرہ کے اسلامی طریقوں کے بارے میں کوئی بھی سوال پوچھ سکتے ہیں۔
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prompt Input box -->
+                <div class="flex gap-2">
+                    <input id="ai-input" type="text" placeholder="Write your question..." 
+                           class="flex-1 bg-white border border-gray-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-4 py-3 text-xs outline-none shadow-sm transition duration-200">
+                    <button onclick="askAI()" id="ai-send-btn"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 rounded-xl flex items-center justify-center transition active:scale-95 shadow-sm">
+                        <i class="fas fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NOTIFICATION TOAST -->
+        <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs font-semibold py-2.5 px-4 rounded-full shadow-xl transition-all duration-300 scale-0 opacity-0 z-50 flex items-center gap-2">
+            <span id="toast-icon">✨</span>
+            <span id="toast-message">Progress Saved!</span>
+        </div>
+
+        <!-- NAV BAR -->
+        <div class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white border-t border-gray-100 shadow-2xl flex justify-around items-center h-16 z-40 rounded-t-xl">
+            <button onclick="showTab('home')" id="tab-btn-home" class="flex-1 h-full flex flex-col items-center justify-center text-gray-400 hover:text-emerald-700 transition gap-0.5">
+                <i class="fas fa-home text-base"></i>
+                <span class="text-[10px] font-bold">Home</span>
+            </button>
+            <button onclick="showTab('routine')" id="tab-btn-routine" class="flex-1 h-full flex flex-col items-center justify-center text-gray-400 hover:text-emerald-700 transition gap-0.5">
+                <i class="fas fa-calendar-check text-base"></i>
+                <span class="text-[10px] font-bold">Routine</span>
+            </button>
+            <button onclick="showTab('adhkar')" id="tab-btn-adhkar" class="flex-1 h-full flex flex-col items-center justify-center text-gray-400 hover:text-emerald-700 transition gap-0.5">
+                <i class="fas fa-book-open text-base"></i>
+                <span class="text-[10px] font-bold">Adhkar</span>
+            </button>
+            <button onclick="showTab('tasbih')" id="tab-btn-tasbih" class="flex-1 h-full flex flex-col items-center justify-center text-gray-400 hover:text-emerald-700 transition gap-0.5">
+                <i class="fas fa-calculator text-base"></i>
+                <span class="text-[10px] font-bold">Tasbih</span>
+            </button>
+            <button onclick="showTab('ai')" id="tab-btn-ai" class="flex-1 h-full flex flex-col items-center justify-center text-gray-400 hover:text-indigo-600 transition gap-0.5">
+                <i class="fas fa-robot text-base animate-bounce"></i>
+                <span class="text-[10px] font-bold">Ask AI</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Web Audio API and Web Speech API implementation for realistic sound and text-to-speech -->
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playClickSound() {
+            try {
+                const now = audioCtx.currentTime;
+                
+                // Moti ya lakdi takraane ki asli hollow "clack" awaz paida karne ke liye do waves
+                const osc1 = audioCtx.createOscillator();
+                const gain1 = audioCtx.createGain();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(1400, now);
+                osc1.frequency.exponentialRampToValueAtTime(350, now + 0.025); // Bahut tez drop click ke liye
+                
+                gain1.gain.setValueAtTime(0.4, now);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.025); // Tez decay taaki damp wooden click mile
+                
+                // Doosra oscillator solid sharp takraao ka click lane ke liye
+                const osc2 = audioCtx.createOscillator();
+                const gain2 = audioCtx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(3200, now);
+                osc2.frequency.exponentialRampToValueAtTime(1200, now + 0.012);
+                
+                gain2.gain.setValueAtTime(0.2, now);
+                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.012);
+                
+                osc1.connect(gain1);
+                gain1.connect(audioCtx.destination);
+                
+                osc2.connect(gain2);
+                gain2.connect(audioCtx.destination);
+                
+                osc1.start(now);
+                osc1.stop(now + 0.03);
+                osc2.start(now);
+                osc2.stop(now + 0.015);
+            } catch (e) {
+                // Browser security issues ko bypass karne ke liye
+            }
+        }
+
+        function playSuccessSound() {
+            try {
+                const now = audioCtx.currentTime;
+                // Ek suhaani aur meethi warm wind chime bell sound target complete hone par
+                const freqs = [523.25, 659.25, 783.99, 1046.50]; // Beautiful C-major arpeggio notes
+                
+                freqs.forEach((f, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now);
+                    
+                    // Thoda sa gap har chord note ke beech taaki bell sound natural lage
+                    gain.gain.setValueAtTime(0.0, now);
+                    gain.gain.linearRampToValueAtTime(0.05, now + (i * 0.04));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55 + (i * 0.04));
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.8);
+                });
+            } catch (e) {}
+        }
+
+        // Voice Engine function to say the Tasbih name out loud beautifully
+        function speakText(text) {
+            try {
+                if ('speechSynthesis' in window) {
+                    // Browser ko batane ke liye ke user interaction zinda hai
+                    window.speechSynthesis.resume();
+                    window.speechSynthesis.cancel(); // Doosri speech ko foran overrule karein
+                    
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'en-US'; 
+                    utterance.rate = 0.85; // Meethi aur dheemi raftar
+                    utterance.pitch = 1.0; 
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (e) {
+                console.warn("Speech Synthesis not supported or allowed", e);
+            }
+        }
+    </script>
+
+    <script>
+        // API Configuration
+        const apiKey = ""; // Parent environment se set hoga
+
+        // App ke states aur localStorage memory
+        let checkedItems = JSON.parse(localStorage.getItem('sunnahProgress')) || {};
+        let adhkarCounts = JSON.parse(localStorage.getItem('adhkarCounts')) || {};
+        let streak = parseInt(localStorage.getItem('sunnahStreak')) || 0;
+        let lastActiveDate = localStorage.getItem('lastActiveDate') || "";
+        let prayerTimings = JSON.parse(localStorage.getItem('prayerTimings')) || null;
+        let activeAdhkarTab = 'morning';
+        let currentRoutineFilter = 'all';
+        let deferredPrompt = null; // PWA installation listener
+
+        // Sunnah Routine ka data
+        const routineItems = [
+            { id: 1, category: "morning", time: "Fajr", activity: "Wake Up & Wudu", sunnah: "Recite waking Dua, use Miswak/Siwak" },
+            { id: 2, category: "morning", time: "Fajr", activity: "Fajr Prayer", sunnah: "2 Rak'ahs Sunnah + 2 Rak'ahs Fard" },
+            { id: 3, category: "morning", time: "After Fajr", activity: "Morning Adhkar", sunnah: "Morning protective Azkar" },
+            { id: 4, category: "afternoon", time: "Morning", activity: "Duha Prayer", sunnah: "Pray 2 to 8 Rak'ahs (Forenoon prayer)" },
+            { id: 5, category: "afternoon", time: "Dhuhr", activity: "Dhuhr Prayer", sunnah: "4 Sunnah + 4 Fard + 2 Sunnah" },
+            { id: 6, category: "afternoon", time: "After Dhuhr", activity: "Qaylulah (Midday Nap)", sunnah: "Take a short rest (20-30 mins)" },
+            { id: 7, category: "afternoon", time: "Asr", activity: "Asr Prayer", sunnah: "4 Sunnah (highly recommended) + 4 Fard" },
+            { id: 8, category: "night", time: "Maghrib", activity: "Maghrib Prayer", sunnah: "3 Fard + 2 Sunnah (Awwabin optional)" },
+            { id: 9, category: "night", time: "Isha", activity: "Isha Prayer", sunnah: "4 Fard + 2 Sunnah + Witr (1/3/5 Rak'ahs)" },
+            { id: 10, category: "night", time: "Before Sleep", activity: "Sleep Sunnah", sunnah: "Perform Wudu, dust bed, sleep on right side, recite Ayatul Kursi" }
+        ];
+
+        // Subah aur shaam ke adhkar
+        const adhkarData = {
+            morning: [
+                { id: "m1", title: "Subhanallah", arabic: "سُبْحَانَ اللَّهِ", trans: "Glory be to Allah", limit: 33 },
+                { id: "m2", title: "Alhamdulillah", arabic: "الْحَمْدُ لِلَّهِ", trans: "Praise be to Allah", limit: 33 },
+                { id: "m3", title: "Allahu Akbar", arabic: "اللَّهُ أَكْبَرُ", trans: "Allah is the Greatest", limit: 34 },
+                { id: "m4", title: "Ayatul Kursi", arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ", trans: "Recite once for absolute morning protection", limit: 1 },
+                { id: "m5", title: "Allahumma bika asbahna", arabic: "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا", trans: "O Allah, by You we enter the morning...", limit: 1 }
+            ],
+            evening: [
+                { id: "e1", title: "Subhanallah", arabic: "سُبْحَانَ اللَّهِ", trans: "Glory be to Allah", limit: 33 },
+                { id: "e2", title: "Alhamdulillah", arabic: "الْحَمْدُ لِلَّهِ", trans: "Praise be to Allah", limit: 33 },
+                { id: "e3", title: "Allahu Akbar", arabic: "اللَّهُ أَكْبَرُ", trans: "Allah is the Greatest", limit: 34 },
+                { id: "e4", title: "Ayatul Kursi", arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ", trans: "Recite once for absolute evening protection", limit: 1 },
+                { id: "e5", title: "Audhu bikalimatil-lah", arabic: "أَعُوذُ بِکَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", trans: "I seek refuge in the perfect words of Allah...", limit: 3 }
+            ]
+        };
+
+        // App ko chalu karne ka function
+        function init() {
+            updateStreak();
+            renderRoutine();
+            renderAdhkar();
+            renderQuickRoutine();
+            updateProgress();
+            setupPWA();
+            setupOfflineDetection();
+            
+            const storedCity = localStorage.getItem('prayerCity') || "Lahore";
+            const storedCountry = localStorage.getItem('prayerCountry') || "Pakistan";
+            document.getElementById('city').value = storedCity;
+            document.getElementById('country').value = storedCountry;
+            
+            getPrayerTimes();
+            showTab('home');
+        }
+
+        // PWA Setup and Installation Banner Engine
+        function setupPWA() {
+            // Listen for the install prompt
+            window.addEventListener('beforeinstallprompt', (e) => {
+                // Prevent Chrome 67 and earlier from automatically showing the prompt
+                e.preventDefault();
+                // Stash the event so it can be triggered later.
+                deferredPrompt = e;
+                // Check if user dismissed it earlier in this session
+                if (!sessionStorage.getItem('pwa_banner_dismissed')) {
+                    document.getElementById('pwa-install-banner').classList.remove('hidden');
+                }
+            });
+
+            // Standard Service Worker registry using inline dynamic BLOB
+            if ('serviceWorker' in navigator) {
+                try {
+                    const swCode = `
+                        const CACHE_NAME = 'sunnah24-cache-v1';
+                        self.addEventListener('install', (e) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (e) => {
+                            e.waitUntil(self.clients.claim());
+                        });
+                        self.addEventListener('fetch', (e) => {
+                            // Offline fallback powered by client side cache and offline detection
+                        });
+                    `;
+                    const blob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(blob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                } catch (e) {}
+            }
+        }
+
+        function triggerPWAInstall() {
+            if (!deferredPrompt) return;
+            // Show the native prompt
+            deferredPrompt.prompt();
+            // Wait for the user to respond to the prompt
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    showToast("Installing Sunnah24... JazakAllah!", "💚");
+                    document.getElementById('pwa-install-banner').classList.add('hidden');
+                }
+                deferredPrompt = null;
+            });
+        }
+
+        function dismissInstallBanner() {
+            document.getElementById('pwa-install-banner').classList.add('hidden');
+            sessionStorage.setItem('pwa_banner_dismissed', 'true');
+        }
+
+        // Network connectivity status detection
+        function setupOfflineDetection() {
+            window.addEventListener('online', handleNetworkChange);
+            window.addEventListener('offline', handleNetworkChange);
+            handleNetworkChange(); // initial check
+        }
+
+        function handleNetworkChange() {
+            const badge = document.getElementById('offline-badge');
+            if (navigator.onLine) {
+                badge.classList.add('hidden');
+            } else {
+                badge.classList.remove('hidden');
+                showToast("Offline Mode Active", "⚠️");
+            }
+        }
+
+        // Toast notifications dikhane ke liye
+        function showToast(msg, icon = "✨") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            document.getElementById('toast-icon').innerText = icon;
+            
+            toast.classList.remove('scale-0', 'opacity-0');
+            toast.classList.add('scale-100', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('scale-100', 'opacity-100');
+                toast.classList.add('scale-0', 'opacity-0');
+            }, 2500);
+        }
+
+        // Tabs ko badalne ka system
+        function showTab(targetTab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id^="tab-btn-"]').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-gray-400');
+            });
+
+            const activeContent = document.getElementById('tab-content-' + targetTab);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeBtn = document.getElementById('tab-btn-' + targetTab);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('text-gray-400');
+            }
+        }
+
+        // Sunnah progress nikalne ke liye
+        function updateProgress() {
+            const total = routineItems.length;
+            const completed = Object.values(checkedItems).filter(v => v).length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            
+            if (progressBar && progressText) {
+                progressBar.style.width = percentage + '%';
+                progressText.innerText = percentage + '%';
+            }
+        }
+
+        // Daily streak track karne ka system
+        function updateStreak() {
+            const today = new Date().toDateString();
+            if (lastActiveDate !== today) {
+                if (lastActiveDate === new Date(Date.now() - 86400000).toDateString()) {
+                    streak++;
+                } else if (lastActiveDate === "") {
+                    streak = 1;
+                } else {
+                    streak = 1;
+                }
+                lastActiveDate = today;
+                localStorage.setItem('sunnahStreak', streak);
+                localStorage.setItem('lastActiveDate', lastActiveDate);
+            }
+            document.getElementById('streak-count').innerText = streak;
+        }
+
+        // --- ROUTINE KE FUNCTIONS ---
+        function renderRoutine() {
+            const container = document.getElementById('routine-list');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            const filtered = routineItems.filter(item => {
+                if (currentRoutineFilter === 'all') return true;
+                return item.category === currentRoutineFilter;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center text-xs text-gray-400 py-6">No routines in this category!</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const isChecked = checkedItems[item.id] || false;
+                
+                const card = document.createElement('div');
+                card.className = `flex items-start gap-4 p-4 rounded-2xl border transition duration-300 ${
+                    isChecked 
+                    ? 'bg-emerald-50/50 border-emerald-100 opacity-80' 
+                    : 'bg-white border-gray-100 hover:border-gray-200'
+                }`;
+                
+                card.innerHTML = `
+                    <div class="pt-0.5">
+                        <button onclick="toggleRoutineItem(${item.id})" class="w-6 h-6 rounded-lg flex items-center justify-center border-2 ${
+                            isChecked 
+                            ? 'bg-emerald-600 border-emerald-600 text-white' 
+                            : 'border-gray-300 hover:border-emerald-500 bg-white'
+                        } transition duration-150">
+                            ${isChecked ? '<i class="fas fa-check text-xs"></i>' : ''}
+                        </button>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gray-500">${item.time}</span>
+                            <span class="text-[10px] uppercase font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">${item.category}</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-gray-800 mt-1">${item.activity}</h4>
+                        <p class="text-xs text-gray-500 mt-1 flex items-center gap-1">
+                            <span class="text-emerald-600">ﷺ</span> ${item.sunnah}
+                        </p>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function renderQuickRoutine() {
+            const container = document.getElementById('quick-routine');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const morningItems = routineItems.filter(i => i.category === 'morning').slice(0, 3);
+            
+            morningItems.forEach(item => {
+                const isChecked = checkedItems[item.id] || false;
+                const div = document.createElement('div');
+                div.className = `flex items-center justify-between p-3 rounded-xl border border-gray-100 bg-gray-50/50 transition ${
+                    isChecked ? 'opacity-70 bg-emerald-50/25 border-emerald-50' : ''
+                }`;
+                div.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs font-semibold text-gray-400">${item.time}</span>
+                        <div class="text-xs font-bold text-gray-700">${item.activity}</div>
+                    </div>
+                    <button onclick="toggleRoutineItem(${item.id})" class="w-5 h-5 rounded-md flex items-center justify-center border ${
+                        isChecked ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-gray-300 bg-white'
+                    }">
+                        ${isChecked ? '<i class="fas fa-check text-[10px]"></i>' : ''}
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleRoutineItem(id) {
+            checkedItems[id] = !checkedItems[id];
+            localStorage.setItem('sunnahProgress', JSON.stringify(checkedItems));
+            
+            if (checkedItems[id]) {
+                playSuccessSound();
+                showToast("MashaAllah, Sunnah completed!", "💚");
+            } else {
+                playClickSound();
+            }
+            
+            renderRoutine();
+            renderQuickRoutine();
+            updateProgress();
+        }
+
+        function filterRoutine(category) {
+            currentRoutineFilter = category;
+            document.querySelectorAll('.routine-filter').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            const activeBtn = event.target;
+            activeBtn.classList.remove('bg-gray-100', 'text-gray-600');
+            activeBtn.classList.add('bg-emerald-600', 'text-white');
+            renderRoutine();
+        }
+
+        function resetRoutine() {
+            if (confirm("Reset all tracked progress for today?")) {
+                checkedItems = {};
+                localStorage.setItem('sunnahProgress', JSON.stringify(checkedItems));
+                renderRoutine();
+                renderQuickRoutine();
+                updateProgress();
+                showToast("Routines Reset Successfully", "🔄");
+            }
+        }
+
+
+        // --- ADHKAR TAB KE ALAG FUNCTIONS ---
+        function switchAdhkarCategory(cat) {
+            activeAdhkarTab = cat;
+            document.getElementById('btn-morning-adhkar').className = cat === 'morning' 
+                ? 'py-2 text-xs font-bold rounded-lg bg-white text-emerald-800 shadow-sm transition' 
+                : 'py-2 text-xs font-bold rounded-lg text-gray-500 transition';
+                
+            document.getElementById('btn-evening-adhkar').className = cat === 'evening' 
+                ? 'py-2 text-xs font-bold rounded-lg bg-white text-emerald-800 shadow-sm transition' 
+                : 'py-2 text-xs font-bold rounded-lg text-gray-500 transition';
+                
+            renderAdhkar();
+        }
+
+        function renderAdhkar() {
+            const container = document.getElementById('adhkar-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const list = adhkarData[activeAdhkarTab];
+            list.forEach(item => {
+                const count = adhkarCounts[item.id] || 0;
+                const progressPercent = Math.min((count / item.limit) * 100, 100);
+                const isCompleted = count >= item.limit;
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-4 shadow-sm border transition duration-300 relative overflow-hidden ${
+                    isCompleted ? 'border-amber-200 bg-amber-50/10' : 'border-gray-100'
+                }`;
+
+                card.innerHTML = `
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gray-100">
+                        <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${progressPercent}%"></div>
+                    </div>
+                    
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">${item.title}</span>
+                            <div class="text-[10px] text-gray-500 mt-0.5">${item.trans}</div>
+                        </div>
+                        <button onclick="resetAdhkarCount('${item.id}')" class="text-gray-300 hover:text-red-500 text-xs p-1" title="Reset this count">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                    </div>
+
+                    <div class="my-4 text-center">
+                        <div class="arabic font-bold text-emerald-900 select-none">${item.arabic}</div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="text-xs text-gray-500">
+                            Limit: <span class="font-bold text-emerald-800">${item.limit}x</span>
+                        </div>
+                        
+                        <button onclick="incrementAdhkar('${item.id}', ${item.limit})" 
+                                class="flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-150 select-none ${
+                                    isCompleted 
+                                    ? 'bg-amber-100 text-amber-800 font-bold text-xs' 
+                                    : 'bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-700 font-bold text-sm'
+                                }">
+                            ${isCompleted ? 'Completed <i class="fas fa-check-circle"></i>' : `${count} / ${item.limit} <i class="fas fa-plus"></i>`}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function incrementAdhkar(id, limit) {
+            let current = adhkarCounts[id] || 0;
+            if (current < limit) {
+                current++;
+                adhkarCounts[id] = current;
+                localStorage.setItem('adhkarCounts', JSON.stringify(adhkarCounts));
+                playClickSound(); // Asli moti click sound
+                if (current === limit) {
+                    playSuccessSound();
+                    showToast("MashaAllah! Dhikr completed.", "🌟");
+                }
+                renderAdhkar();
+            }
+        }
+
+        function resetAdhkarCount(id) {
+            adhkarCounts[id] = 0;
+            localStorage.setItem('adhkarCounts', JSON.stringify(adhkarCounts));
+            playClickSound();
+            renderAdhkar();
+        }
+
+
+        // --- DYNAMIC TASBIH / MISBAHA KE FUNCTIONS ---
+        let customTasbihCount = 0;
+        let customTasbihTarget = 33;
+        let isTransitioningTasbih = false;
+
+        function incrementTasbih() {
+            if (isTransitioningTasbih) return; // Switch delay to prevent double clicks
+            
+            customTasbihCount++;
+            document.getElementById('tasbih-count').innerText = customTasbihCount;
+            
+            const circle = document.getElementById('tasbih-circle');
+            circle.classList.add('scale-95');
+            setTimeout(() => circle.classList.remove('scale-95'), 100);
+
+            if (customTasbihCount >= customTasbihTarget) {
+                isTransitioningTasbih = true;
+                
+                // USER GESTURE THREAD: Click ke foran sath zikr ka name nikal kar speak karein
+                const select = document.getElementById('tasbih-phrase');
+                let nextIndex = select.selectedIndex + 1;
+                
+                if (nextIndex >= select.options.length) {
+                    nextIndex = 0;
+                }
+                
+                const selectedText = select.options[nextIndex].text.split('(')[0].trim();
+                
+                // Directly speak here in click call-stack to bypass browser autoplay blocks
+                speakText(selectedText);
+                showToast(`Al-Hamdulillah! Target reached. Tuning to ${selectedText}`, "🎉");
+                
+                // Visual delay of 800ms to show 33/33 completion effect before resetting counter
+                setTimeout(() => {
+                    select.selectedIndex = nextIndex;
+                    resetTasbih(false); // Visually resets count to 0 and updates Arabic text
+                    isTransitioningTasbih = false;
+                }, 800);
+            } else {
+                playClickSound(); // Asli wooden clack sound
+            }
+        }
+
+        function resetTasbih(shouldSpeak = false) {
+            customTasbihCount = 0;
+            document.getElementById('tasbih-count').innerText = 0;
+            const select = document.getElementById('tasbih-phrase');
+            const phrase = select.value;
+            document.getElementById('tasbih-arabic').innerText = phrase;
+            
+            if (shouldSpeak) {
+                // Manual selection par bhi bol kar rasta dikhaye ga
+                const selectedText = select.options[select.selectedIndex].text.split('(')[0].trim();
+                speakText(selectedText);
+            } else {
+                playClickSound();
+            }
+        }
+
+        function toggleTasbihTarget() {
+            const nextTarget = prompt("Enter new Tasbih target:", customTasbihTarget);
+            if (nextTarget && !isNaN(nextTarget)) {
+                customTasbihTarget = parseInt(nextTarget);
+                document.getElementById('tasbih-target').innerText = customTasbihTarget;
+                showToast(`Target updated to ${customTasbihTarget}`, "🎯");
+            }
+        }
+
+
+        // --- LIVE PRAYER TIMINGS KA SYSTEM ---
+        async function getPrayerTimes() {
+            const city = document.getElementById('city').value || "Lahore";
+            const country = document.getElementById('country').value || "Pakistan";
+            const prayerList = document.getElementById('prayer-times-list');
+            
+            if (!prayerList) return;
+            prayerList.innerHTML = `<div class="text-center py-4 text-xs text-emerald-600 font-semibold pulse-light">Updating timings for ${city}...</div>`;
+
+            try {
+                const response = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=2`);
+                const data = await response.json();
+                
+                if (data.code === 200) {
+                    const timings = data.data.timings;
+                    prayerTimings = timings;
+                    localStorage.setItem('prayerTimings', JSON.stringify(timings));
+                    localStorage.setItem('prayerCity', city);
+                    localStorage.setItem('prayerCountry', country);
+                    
+                    document.getElementById('prayer-city').innerText = city;
+                    
+                    renderPrayerTimingsBlock(timings);
+                    startPrayerCountdown(timings);
+                } else {
+                    throw new Error("API error response");
+                }
+            } catch (error) {
+                if (prayerTimings) {
+                    renderPrayerTimingsBlock(prayerTimings);
+                    startPrayerCountdown(prayerTimings);
+                    showToast("Offline: Loaded cached timings", "⚠️");
+                } else {
+                    prayerList.innerHTML = `<div class="text-red-500 text-xs font-semibold py-4 text-center">Unable to load prayer times. Please check connection.</div>`;
+                }
+            }
+        }
+
+        function renderPrayerTimingsBlock(timings) {
+            const prayerList = document.getElementById('prayer-times-list');
+            
+            const activePrayers = [
+                { name: "Fajr", icon: "fa-solid fa-cloud-sun", val: timings.Fajr },
+                { name: "Dhuhr", icon: "fa-solid fa-sun", val: timings.Dhuhr },
+                { name: "Asr", icon: "fa-solid fa-cloud", val: timings.Asr },
+                { name: "Maghrib", icon: "fa-solid fa-cloud-moon", val: timings.Maghrib },
+                { name: "Isha", icon: "fa-solid fa-moon", val: timings.Isha }
+            ];
+
+            prayerList.innerHTML = '';
+            activePrayers.forEach(p => {
+                const item = document.createElement('div');
+                item.className = "flex justify-between items-center py-2.5 px-3 rounded-xl hover:bg-emerald-50/50 transition duration-150 border-b border-gray-100 last:border-none";
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <i class="${p.icon} text-emerald-600/70 text-sm"></i>
+                        <span class="text-xs font-bold text-gray-700">${p.name}</span>
+                    </div>
+                    <span class="text-xs font-black text-emerald-800">${p.val}</span>
+                `;
+                prayerList.appendChild(item);
+            });
+        }
+
+        function startPrayerCountdown(timings) {
+            const prayerTimes = [
+                { name: "Fajr", timeStr: timings.Fajr },
+                { name: "Dhuhr", timeStr: timings.Dhuhr },
+                { name: "Asr", timeStr: timings.Asr },
+                { name: "Maghrib", timeStr: timings.Maghrib },
+                { name: "Isha", timeStr: timings.Isha }
+            ];
+
+            function updateCountdown() {
+                const currentObj = new Date();
+                let nextPrayer = null;
+                let nextPrayerTime = null;
+
+                for (let i = 0; i < prayerTimes.length; i++) {
+                    const [h, m] = prayerTimes[i].timeStr.split(':').map(Number);
+                    const pDate = new Date();
+                    pDate.setHours(h, m, 0, 0);
+
+                    if (pDate > currentObj) {
+                        nextPrayer = prayerTimes[i].name;
+                        nextPrayerTime = pDate;
+                        break;
+                    }
+                }
+
+                if (!nextPrayer) {
+                    nextPrayer = "Fajr";
+                    const [h, m] = prayerTimes[0].timeStr.split(':').map(Number);
+                    nextPrayerTime = new Date();
+                    nextPrayerTime.setDate(nextPrayerTime.getDate() + 1);
+                    nextPrayerTime.setHours(h, m, 0, 0);
+                }
+
+                const diffMs = nextPrayerTime - currentObj;
+                const hours = Math.floor(diffMs / 3600000);
+                const minutes = Math.floor((diffMs % 3600000) / 60000);
+                const secs = Math.floor((diffMs % 60000) / 1000);
+
+                document.getElementById('next-prayer-name').innerText = nextPrayer;
+                document.getElementById('next-prayer-time').innerText = nextPrayerTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                document.getElementById('next-prayer-countdown').innerText = `${hours}h ${minutes}m ${secs}s left`;
+            }
+
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+
+
+        // --- SCHOLAR AI ASSISTANT ENGINE ---
+        async function askAI() {
+            const inputEl = document.getElementById('ai-input');
+            const chatBox = document.getElementById('ai-chat-box');
+            const sendBtn = document.getElementById('ai-send-btn');
+            const promptText = inputEl.value.trim();
+
+            if (!promptText) return;
+
+            const userMsg = document.createElement('div');
+            userMsg.className = "flex items-start gap-2 text-xs justify-end";
+            userMsg.innerHTML = `
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl rounded-tr-none font-medium leading-relaxed max-w-[85%]">
+                    ${promptText}
+                </div>
+            `;
+            chatBox.appendChild(userMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            inputEl.value = "";
+
+            inputEl.disabled = true;
+            sendBtn.disabled = true;
+
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = "flex items-start gap-2 text-xs";
+            loadingMsg.id = "ai-loading";
+            loadingMsg.innerHTML = `
+                <div class="bg-gray-100 text-gray-500 p-2.5 rounded-xl rounded-tl-none font-medium animate-pulse">
+                    <i class="fas fa-spinner fa-spin mr-1"></i> Scholar is thinking...
+                </div>
+            `;
+            chatBox.appendChild(loadingMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            const systemPrompt = "You are an Islamic scholar AI assistant specializing in the Sunnah of Prophet Muhammad ﷺ. Provide authentic references (from Sahih al-Bukhari, Sahih Muslim, etc.) in a polite, brief, and highly encouraging manner. You can converse in Urdu or English based on the language of query.";
+
+            const callGeminiWithBackoff = async (payload, maxRetries = 5) => {
+                let delay = 1000;
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(payload)
+                        });
+                        if (response.ok) return await response.json();
+                    } catch (err) {}
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+                throw new Error("Failed to connect to Sunnah AI. Please try again.");
+            };
+
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: promptText }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const result = await callGeminiWithBackoff(payload);
+                const aiResponse = result.candidates?.[0]?.content?.parts?.[0]?.text || "معذرت، میں آپ کی رہنمائی نہیں کر سکا۔ براہ کرم دوبارہ کوشش کریں۔";
+
+                document.getElementById('ai-loading').remove();
+
+                const botMsg = document.createElement('div');
+                botMsg.className = "flex items-start gap-2 text-xs";
+                botMsg.innerHTML = `
+                    <div class="bg-indigo-50 border border-indigo-100 text-slate-800 p-2.5 rounded-xl rounded-tl-none font-medium leading-relaxed max-w-[85%] shadow-sm">
+                        ${aiResponse.replace(/\n/g, '<br>')}
+                    </div>
+                `;
+                chatBox.appendChild(botMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+            } catch (err) {
+                document.getElementById('ai-loading').remove();
+                const errorMsg = document.createElement('div');
+                errorMsg.className = "flex items-start gap-2 text-xs";
+                errorMsg.innerHTML = `
+                    <div class="bg-red-50 border border-red-100 text-red-600 p-2.5 rounded-xl rounded-tl-none font-medium leading-relaxed">
+                        ⚠️ Connection issue. Please check internet and try again.
+                    </div>
+                `;
+                chatBox.appendChild(errorMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            } finally {
+                inputEl.disabled = false;
+                sendBtn.disabled = false;
+                inputEl.focus();
+            }
+        }
+
+        document.getElementById('ai-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                askAI();
+            }
+        });
+
+        window.onload = init;
+    </script>
+</body>
+</html>
+
+```
